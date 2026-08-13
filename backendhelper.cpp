@@ -29,15 +29,22 @@ void BackendHelper::handleRequestFinished(QNetworkReply *reply)
         QJsonParseError parseError;
         QJsonDocument doc = QJsonDocument::fromJson(replyBytes,&parseError);
 
-        if (parseError.error == QNetworkReply::NoError){
+        if (parseError.error == QJsonParseError::NoError){
             QJsonObject entireJson = doc.object();
-            QJsonObject locationData= entireJson.value("location").toObject();
+            // QJsonObject locationData= entireJson.value("location").toObject();
 
-            QString name = locationData.value("name").toString();
-            QString country = locationData.value("country").toString();
+            // QString name = locationData.value("name").toString();
+            QJsonObject area_data = entireJson.value("nearest_area").toArray().at(0).toObject();
+            QString name = area_data.value("region").toArray().at(0)
+                               .toObject().value("value").toString();
+            // QString country = locationData.value("country").toString();
+            QString country = area_data.value("country").toArray().at(0)
+                                                 .toObject().value("value").toString();
 
-            QJsonObject currentData= entireJson.value("current").toObject();
-            QString tempC = locationData.value("tempC").toString();
+            // QJsonObject currentData= entireJson.value("current").toObject();
+            QJsonObject currentData = entireJson.value("current_condition").toArray().at(0).toObject();
+            QString tempC = currentData.value("temp_C").toString();
+            // QString tempC = locationData.value("tempC").toString();
 
             QVariantMap response;
             response["name"] = name;

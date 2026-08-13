@@ -8,7 +8,7 @@
 #include <QJsonDocument>
 #include <QJsonParseError>
 #include <QJsonObject>
-
+#include <QJsonArray>
 class BackendHelper: public QObject
 {
     Q_OBJECT

@@ -11,9 +11,9 @@ ApplicationWindow {
 
     RowLayout {
         anchors.centerIn: parent
-        spacing:20
+        spacing: 40
+
         ColumnLayout {
-            anchors.centerIn: parent
             spacing: 20
 
             TextField {
@@ -22,39 +22,43 @@ ApplicationWindow {
                 Layout.preferredWidth: 200
                 placeholderText: "Enter Location"
             }
+
             Button {
                 Layout.alignment: Qt.AlignHCenter
                 text: "Get Weather"
                 onClicked: {
-                    if (locationTextInput.text === "") {
-                        return;
-                    }
-                    BackendHelper.makeApiRequest(locationTextInput.text);
+                    if (locationTextInput.text === "")
+                        return
+                    BackendHelper.makeApiRequest(locationTextInput.text)
                 }
             }
         }
 
-        ColumnLayout{
-            spacing:20
-            Label{
-                id:locationName
-            }
-            Label{
-                id:locationCountry
-            }
-            Label{
-                id:locationTemp
-            }
+        ColumnLayout {
+            spacing: 20
 
-            Connections{
-                target: BackendHelper
-
-                function onLocationDataReceived(locationData){
-                    locationName.text= locationData.name
-                    locationCountry.text = locationData.country
-                    locationTemp.text = locationData.temp
-                }
+            Label {
+                id: locationName
+                text: "Name :"
             }
+            Label {
+                id: locationCountry
+                text: "Country :"
+            }
+            Label {
+                id: locationTemp
+                text: "Temperature :"
+            }
+        }
+    }
+
+    Connections {
+        target: BackendHelper
+
+        function onLocationDataReceived(locationData) {
+            locationName.text = "Name : " + locationData.name
+            locationCountry.text = "Country : " + locationData.country
+            locationTemp.text = "Temperature : " + locationData.temp + " °C"
         }
     }
 }
