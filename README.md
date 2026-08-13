@@ -1,45 +1,79 @@
-# Weather App (Qt / C++)
+<p align="center">
+  <img src="https://img.shields.io/badge/Qt-6.8+-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="Qt 6.8+"/>
+  <img src="https://img.shields.io/badge/C++-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++"/>
+  <img src="https://img.shields.io/badge/QML-UI-00D8FF?style=for-the-badge" alt="QML"/>
+  <img src="https://img.shields.io/badge/CMake-Build-064F8C?style=for-the-badge&logo=cmake&logoColor=white" alt="CMake"/>
+</p>
 
-A lightweight desktop weather application built with **Qt 6**, **QML**, and **C++**. Enter a city or location, fetch live conditions from [wttr.in](https://wttr.in), and view temperature, place, and condition in a sky-themed UI that reacts to the weather.
+<h1 align="center">Weather</h1>
+
+<p align="center">
+  <em>A sky-reactive desktop weather experience — built with Qt, QML &amp; C++</em>
+</p>
+
+<p align="center">
+  Search a place. Feel the sky change.<br/>
+  Live temperature, location, and atmosphere in one calm composition.
+</p>
 
 ---
 
-## Features
+## Why this app
 
-- Search weather by location name
-- Live data from the free [wttr.in](https://wttr.in) JSON API (`format=j1`)
-- Sky-state UI that adapts to conditions (idle, clear, cloudy, rain, night)
-- Animated background accents (sun disc, rain streaks, gradient transitions)
-- Cross-platform Qt Quick desktop app (Windows, macOS, Linux)
+Most weather UIs dump numbers into cards.  
+**Weather** keeps the first screen simple: one place, one temperature, one living sky.
+
+| Clear mornings | Soft gold → blue wash |
+| Overcast days | Cool slate gradients |
+| Rain | Deep blues + drifting streaks |
+| Night | Quiet indigo tones |
+
+The interface responds as conditions change — not just the labels.
 
 ---
 
-## Tech stack
+## Highlights
 
-| Layer | Technology |
-|-------|------------|
-| UI | Qt Quick / QML (`Qt6::Quick`) |
-| Networking | `QNetworkAccessManager` (`Qt6::Network`) |
-| Backend | C++ `BackendHelper` QML singleton |
-| Build | CMake + Qt 6.8+ |
-| Weather API | [wttr.in](https://wttr.in) |
+- **Location search** — type a city and fetch live conditions
+- **Sky-state UI** — idle · clear · cloudy · rain · night
+- **Motion with purpose** — gradient transitions, sun drift, rain accents
+- **Native desktop** — Qt Quick on Windows, macOS, and Linux
+- **Clean architecture** — QML for presentation, C++ for networking
+
+---
+
+## Stack at a glance
+
+```text
+┌─────────────┐     ┌──────────────────┐     ┌─────────────┐
+│   Main.qml  │────▶│  BackendHelper   │────▶│ Live weather│
+│  (Qt Quick) │◀────│   (C++ / Net)    │◀────│    data     │
+└─────────────┘     └──────────────────┘     └─────────────┘
+```
+
+| Layer        | Choice                          |
+|--------------|---------------------------------|
+| Interface    | Qt Quick / QML                  |
+| Networking   | `QNetworkAccessManager`         |
+| Bridge       | C++ QML singleton               |
+| Build system | CMake + Qt 6.8+                 |
 
 ---
 
 ## Prerequisites
 
-- **Qt 6.8+** with modules:
-  - Qt Quick
-  - Qt Network
-- **CMake** 3.16+
-- A C++17-compatible compiler (MSVC, MinGW, Clang, or GCC)
-- Internet access (required to call wttr.in)
+Make sure you have:
 
-> Tip: On Windows, Qt Creator with the official Qt online installer is the simplest setup.
+- **Qt 6.8+** with **Quick** and **Network**
+- **CMake** 3.16 or newer
+- A modern C++ compiler (MSVC · MinGW · Clang · GCC)
+- An active internet connection
+
+> **Windows tip:** Install Qt via the official online installer, then open the project in **Qt Creator**.
 
 ---
 
-## Getting started
+## Quick start
 
 ### Clone
 
@@ -48,92 +82,95 @@ git clone https://github.com/Ansh-a31/weather_app_cpp.git
 cd weather_app_cpp
 ```
 
-### Build with Qt Creator (recommended)
+### Qt Creator *(recommended)*
 
-1. Open the project via `CMakeLists.txt` in Qt Creator.
-2. Configure a Qt 6.8+ kit.
-3. Build and run the `appWeather_App` target.
+1. **File → Open File or Project** → select `CMakeLists.txt`
+2. Choose a Qt **6.8+** kit
+3. Build & run the `appWeather_App` target
 
-### Build from the command line
+### Command line
 
 ```bash
 cmake -B build -DCMAKE_PREFIX_PATH=/path/to/Qt/6.x.x/gcc_64
 cmake --build build
 ```
 
-Replace `/path/to/Qt/...` with your local Qt install path (on Windows this is often something like `C:/Qt/6.8.0/msvc2022_64`).
+> On Windows, `CMAKE_PREFIX_PATH` often looks like  
+> `C:/Qt/6.8.0/msvc2022_64`
 
-### Run
+### Launch
 
 ```bash
+# Linux / macOS
 ./build/appWeather_App
-# Windows example:
-# build\Debug\appWeather_App.exe
+
+# Windows
+build\Debug\appWeather_App.exe
 ```
 
 ---
 
-## Usage
+## Using the app
 
-1. Launch the app.
-2. Type a location (for example `Delhi`, `London`, or `New York`) in the search field.
-3. Press **Get Weather** (or Enter).
-4. The UI updates with region/city, country, temperature (°C), and a matching sky theme.
+```text
+  ┌──────────────────────────────────────────┐
+  │  Weather                                 │
+  │                                          │
+  │           39°                            │
+  │     Delhi, India                         │
+  │                                          │
+  │  [ Enter location .... ] [ Get Weather ] │
+  └──────────────────────────────────────────┘
+```
+
+1. Launch **Weather**
+2. Enter a location — e.g. `Delhi`, `London`, `Tokyo`
+3. Click **Get Weather** (or press Enter)
+4. Watch temperature, place, and sky theme update together
 
 ---
 
-## Project structure
+## Project map
 
 ```text
 weather_app_cpp/
-├── CMakeLists.txt          # Qt/CMake project definition
-├── main.cpp                # Application entry; loads QML module
-├── Main.qml                # Sky-state UI and user interaction
-├── backendhelper.h         # Network helper (QML singleton)
-├── backendhelper.cpp       # wttr.in request + JSON parsing
-├── importedcontent/        # Optional Figma → Qt design imports
-└── README.md
+│
+├── CMakeLists.txt       ▸ project & Qt module wiring
+├── main.cpp             ▸ app entry · loads QML
+├── Main.qml             ▸ sky UI · search · state
+├── backendhelper.h/.cpp ▸ network + JSON bridge
+├── importedcontent/     ▸ optional design imports
+└── README.md            ▸ you are here
 ```
 
-### How it works
+### Flow
 
-1. **QML** calls `BackendHelper.makeApiRequest(location)`.
-2. **C++** requests `https://wttr.in/<location>?format=j1`.
-3. The response is parsed for:
-   - `nearest_area[0].region[0].value` → display name
-   - `nearest_area[0].country[0].value` → country
-   - `current_condition[0].temp_C` → temperature
-4. `locationDataReceived` emits a map to QML, which updates labels and sky mode.
+1. QML calls `BackendHelper.makeApiRequest(location)`
+2. C++ fetches live weather over HTTPS and parses the JSON payload
+3. A `locationDataReceived` signal delivers name, country, and temperature
+4. QML updates the readout and switches the sky mode
 
 ---
 
-## Configuration notes
+## Notes
 
-- **Qt version:** `CMakeLists.txt` expects Qt **6.8+** via `qt_standard_project_setup(REQUIRES 6.8)`.
-- **Network:** The app needs outbound HTTPS access to `wttr.in`.
-- **User-Agent:** Some environments block bare clients; if requests fail with an empty body, set a User-Agent header on `QNetworkRequest` in `makeApiRequest()`.
-- **`importedcontent/`:** Optional folder for designs exported from Figma to Qt; picked up automatically if it contains a `CMakeLists.txt`.
+- Targets **Qt 6.8+** (`qt_standard_project_setup`)
+- Requires outbound HTTPS for live conditions
+- Drop Figma→Qt exports into `importedcontent/` (auto-picked up if a `CMakeLists.txt` is present)
 
 ---
 
 ## Troubleshooting
 
-| Issue | What to try |
-|-------|-------------|
-| Build cannot find Qt | Pass `-DCMAKE_PREFIX_PATH` to your Qt kit, or open via Qt Creator |
-| Empty / no weather data | Check internet; verify the location string; inspect `qDebug` JSON output |
-| JSON / `QJsonArray` compile error | Ensure `#include <QJsonArray>` is present (already in `backendhelper.h`) |
-| UI overlap | Prefer `Layout` properties inside `RowLayout`/`ColumnLayout`; avoid nesting `anchors.centerIn` on layout children |
+| Symptom | Fix |
+|---------|-----|
+| Qt not found | Set `-DCMAKE_PREFIX_PATH` or open via Qt Creator |
+| No weather shown | Check network · confirm the location string · watch debug output |
+| `QJsonArray` incomplete type | Ensure `#include <QJsonArray>` is available |
+| Overlapping controls | Use `Layout.*` inside layouts — avoid `anchors` on layout children |
 
 ---
 
-## License
-
-No license file is included yet. Add one if you plan to distribute or open-source the project formally.
-
----
-
-## Acknowledgments
-
-- Weather data courtesy of [wttr.in](https://wttr.in)
-- Built with [Qt](https://www.qt.io/)
+<p align="center">
+  <sub>Crafted with Qt · QML · C++</sub>
+</p>
